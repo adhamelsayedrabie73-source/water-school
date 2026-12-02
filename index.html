@@ -1,42 +1,19 @@
 <!doctype html>
-<!-- منصة المدرسة الثانوية لمياه الشرب والصرف الصحي بالإسكندرية - نسخة عرض خفيفة بدون خادم. كود الدخول لصاحب المنصة: qwsxc47 -->
+<!-- منصة المدرسة الثانوية لمياه الشرب والصرف الصحي بالإسكندرية - نسخة Supabase -->
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>منصة مياه الشرب والصرف الصحي</title>
 <style>[hidden]{display:none!important}img{max-width:100%}</style><meta name="theme-color" content="#0b3aa6">
-</head><body><script>/* وضع العرض: قاعدة بيانات محلية داخل الصفحة (بدون خادم). تُحفظ في المتصفح إن أمكن */
-window.__DEMO=0;
-(function(){
-  var data={},subs=[],K='ws_demo_db';
-  try{var r=localStorage.getItem(K);if(r)data=JSON.parse(r)||{}}catch(e){}
-  function save(){try{localStorage.setItem(K,JSON.stringify(data))}catch(e){}}
-  function col(n){return data[n]||(data[n]={})}
-  function rid(){return Math.random().toString(36).slice(2,12)}
-  function notify(){subs.slice().forEach(function(s){s()})}
-  function snapOf(arr){return {docs:arr.map(function(x){var d=x[1];return {id:x[0],data:function(){return d}}}),size:arr.length,empty:!arr.length}}
-  function Q(n,o){o=o||{};return{
-    orderBy:function(f,d){return Q(n,{f:f,d:d||'asc',l:o.l})},
-    limit:function(l){return Q(n,{f:o.f,d:o.d,l:l})},
-    onSnapshot:function(next){
-      function run(){var a=Object.keys(col(n)).map(function(k){return [k,col(n)[k]]});
-        if(o.f)a.sort(function(x,y){var p=x[1][o.f],q=y[1][o.f];return((p>q)-(p<q))*(o.d==='desc'?-1:1)});
-        if(o.l)a=a.slice(0,o.l);next(snapOf(a))}
-      subs.push(run);setTimeout(run,0);return function(){subs=subs.filter(function(s){return s!==run})}},
-    add:function(d){var id=rid();col(n)[id]=JSON.parse(JSON.stringify(d));save();notify();return Promise.resolve({id:id})},
-    doc:function(id){return D(n,id||rid())}}}
-  function D(n,id){
-    function snap(){var ex=Object.prototype.hasOwnProperty.call(col(n),id);return{id:id,exists:ex,data:function(){return ex?col(n)[id]:undefined}}}
-    return{id:id,
-      get:function(){return Promise.resolve(snap())},
-      set:function(d){col(n)[id]=JSON.parse(JSON.stringify(d));save();notify();return Promise.resolve()},
-      update:function(d){col(n)[id]=Object.assign({},col(n)[id]||{},JSON.parse(JSON.stringify(d)));save();notify();return Promise.resolve()},
-      delete:function(){delete col(n)[id];save();notify();return Promise.resolve()},
-      onSnapshot:function(next){function run(){next(snap())}subs.push(run);setTimeout(run,0);return function(){subs=subs.filter(function(s){return s!==run})}}}}
-  var db={collection:function(n){return Q(n)},doc:function(p){var a=p.split('/');return D(a[0],a.slice(1).join('/'))}};
-  window.claude={use:function(n){
-    if(n==='db')return Promise.resolve(db);
-    if(n==='user')return Promise.resolve({id:function(){return Promise.resolve('demo-user')},can:function(){return Promise.resolve(true)},isOwner:function(){return Promise.resolve(true)}});
-    return Promise.resolve(null)}};
-})();
+</head><body><script>
+/* ===== إعداد Supabase: الصق هنا رابط المشروع والمفتاح العام (anon / publishable) ===== */
+window.SUPABASE_URL='';
+window.SUPABASE_KEY='';
+window.addEventListener('DOMContentLoaded',function(){
+  if(window.SUPABASE_URL&&window.SUPABASE_KEY)return;
+  var d=document.createElement('div');d.dir='rtl';
+  d.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(6,30,90,.9);display:flex;align-items:center;justify-content:center;padding:20px;font-family:Tahoma,sans-serif';
+  d.innerHTML='<div style="background:#fff;border-radius:20px;padding:20px;max-width:420px;color:#0b2a78;line-height:1.8"><h3 style="margin:0 0 8px">لم يتم ربط قاعدة البيانات بعد</h3>افتح ملف index.html في أي محرر نصوص، وعدّل السطرين <b dir="ltr">window.SUPABASE_URL</b> و<b dir="ltr">window.SUPABASE_KEY</b> في أعلى الملف بقيم مشروعك في Supabase (خطوات التفاصيل في ملف README).</div>';
+  document.body.appendChild(d);
+});
 </script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
 <style>
@@ -196,7 +173,8 @@ document.addEventListener('click',function(e){var a=e.target.closest?e.target.cl
 function fireSubmit(f){f.dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}))}
 document.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('button'):null;if(!b||!b.form||b.disabled)return;var t=(b.getAttribute('type')||'submit').toLowerCase();if(t!=='submit')return;e.preventDefault();fireSubmit(b.form)},true);
 document.addEventListener('keydown',function(e){if(e.key!=='Enter'||e.isComposing)return;var t=e.target;if(!t||t.tagName!=='INPUT'||!t.form)return;var ty=(t.type||'').toLowerCase();if(ty==='file'||ty==='button'||ty==='checkbox'||ty==='radio')return;e.preventDefault();fireSubmit(t.form)},true);
-var API=(typeof window.SCHOOL_API==='string')?window.SCHOOL_API:null;
+var SB=(typeof window.SUPABASE_URL==='string'&&window.SUPABASE_URL&&typeof window.SUPABASE_KEY==='string'&&window.SUPABASE_KEY)?{url:window.SUPABASE_URL.replace(/\/+$/,''),key:window.SUPABASE_KEY}:null;
+var API=SB?'':((typeof window.SCHOOL_API==='string')?window.SCHOOL_API:null);
 
 /* ---------- storage ---------- */
 var mem={};
@@ -1106,39 +1084,90 @@ function refresh(){if(st.user)route(true)}
 function delay(ms,v){return new Promise(function(r){setTimeout(function(){r(v)},ms)})}
 function codeOf(e){return (e&&e.code)?String(e.code):'unknown'}
 function randId(){var a='abcdefghijklmnopqrstuvwxyz0123456789',o='';for(var i=0;i<16;i++)o+=a.charAt(Math.floor(Math.random()*a.length));return o}
-function apiFetch(method,path,body,raw){
+function httpCall(method,path,body,raw){
   var h={},t=sget('token');if(t)h.Authorization='Bearer '+t;
   var opt={method:method,headers:h};
   if(raw){h['Content-Type']=raw.type;opt.body=raw.body}
   else if(body!==undefined){h['Content-Type']='application/json';opt.body=JSON.stringify(body)}
   return fetch(API+path,opt).then(function(r){
+    return r.text().then(function(tx){var j=null;try{j=tx?JSON.parse(tx):null}catch(e){}return {status:r.status,j:j}});
+  },function(){var e=new Error('network');e.code='unavailable';throw e});
+}
+/* ---------- وضع Supabase: نفس واجهة الخادم لكن عبر دوال قاعدة البيانات ---------- */
+var SB_ERR={unauthorized:401,bad_credentials:401,too_many:429,forbidden:403,not_found:404,banned:400,empty:400,edit_window_closed:403,too_big:413,bad_request:400};
+function sbH(h){h.apikey=SB.key;if(/^eyJ/.test(SB.key))h.Authorization='Bearer '+SB.key;return h}
+function sbRpc(fn,args){
+  return fetch(SB.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:sbH({'Content-Type':'application/json'}),body:JSON.stringify(args)}).then(function(r){
     return r.text().then(function(tx){
       var j=null;try{j=tx?JSON.parse(tx):null}catch(e){}
-      if(r.status===401&&path!=='/api/login'&&path!=='/api/logout'){apiExpired()}
-      if(!r.ok){
-        var code=(r.status===400&&j&&j.error==='banned')?'banned':r.status===400?'invalid_argument':r.status===403?'invalid_argument':r.status===422?((j&&j.error)||'invalid_argument'):r.status===429?'resource_exhausted':r.status===413?'quota_exceeded':r.status===401?'unauthenticated':'unavailable';
-        var e=new Error(code);e.code=code;e.status=r.status;e.body=j;throw e;
-      }
-      return j;
+      if(r.ok)return {status:200,j:j};
+      var m=(j&&j.message)||'';
+      return {status:SB_ERR[m]||(r.status>=500?500:(r.status===401||r.status===403?500:r.status)),j:{error:m,code:m}};
     });
   },function(){var e=new Error('network');e.code='unavailable';throw e});
+}
+function sbUpload(name,raw){
+  var t=sget('token')||'';
+  return sbRpc('ws_ticket',{p_token:t}).then(function(r){
+    if(r.status!==200||typeof r.j!=='string')return r;
+    var ext=((String(name).split('.').pop()||'bin').toLowerCase().replace(/[^a-z0-9]/g,'')||'bin').slice(0,8);
+    var rid=Math.random().toString(36).slice(2,12)+Date.now().toString(36);
+    var p=r.j+'/'+rid+'.'+ext;
+    return fetch(SB.url+'/storage/v1/object/files/'+p,{method:'POST',headers:sbH({'Content-Type':raw.type||'application/octet-stream','x-upsert':'false'}),body:raw.body}).then(function(x){
+      if(!x.ok)return {status:x.status===413?413:400,j:{error:'upload_failed'}};
+      return {status:200,j:{id:rid,url:SB.url+'/storage/v1/object/public/files/'+p,name:name,size:raw.body&&raw.body.size||0}};
+    },function(){var e=new Error('network');e.code='unavailable';throw e});
+  });
+}
+function sbCall(method,path,body,raw){
+  var u=new URL(path,'http://x'),seg=u.pathname.split('/').filter(Boolean),k=seg[1],t=sget('token')||'',q=u.searchParams;
+  if(k==='login')return sbRpc('ws_login',{p_name:body.username,p_code:body.password});
+  if(k==='health')return Promise.resolve({status:200,j:{ok:true}});
+  if(k==='me')return sbRpc('ws_me',{p_token:t});
+  if(k==='logout')return Promise.resolve({status:200,j:{ok:true}});
+  if(k==='upload'){if(method==='POST')return sbUpload(q.get('name')||'file',raw);return Promise.resolve({status:200,j:{ok:true}})}
+  if(k==='col'){
+    if(method==='GET')return sbRpc('ws_list',{p_token:t,p_col:seg[2],p_order:q.get('order')||'ts',p_dir:q.get('dir')||'desc',p_limit:+q.get('limit')||300,p_rev:+q.get('rev')||0});
+    return sbRpc('ws_add',{p_token:t,p_col:seg[2],p_data:body});
+  }
+  if(k==='doc'){
+    var col=seg[2],id=decodeURIComponent(seg[3]||'');
+    if(method==='GET')return sbRpc('ws_get',{p_token:t,p_col:col,p_id:id,p_rev:+q.get('rev')||0});
+    if(method==='PUT')return sbRpc('ws_put',{p_token:t,p_col:col,p_id:id,p_data:body});
+    if(method==='PATCH')return sbRpc('ws_patch',{p_token:t,p_col:col,p_id:id,p_data:body});
+    return sbRpc('ws_del',{p_token:t,p_col:col,p_id:id});
+  }
+  return Promise.resolve({status:404,j:{error:'not_found'}});
+}
+function apiFetch(method,path,body,raw){
+  return (SB?sbCall(method,path,body,raw):httpCall(method,path,body,raw)).then(function(res){
+    var r=res,j=res.j;
+    if(r.status===401&&path!=='/api/login'&&path!=='/api/logout'){apiExpired()}
+    if(r.status>=200&&r.status<300&&method!=='GET'&&path.indexOf('/api/login')<0){setTimeout(function(){pollers.slice().forEach(function(f){f()})},60)}
+    if(r.status<200||r.status>=300){
+      var code=(r.status===400&&j&&j.error==='banned')?'banned':r.status===400?'invalid_argument':r.status===403?'invalid_argument':r.status===422?((j&&j.error)||'invalid_argument'):r.status===429?'resource_exhausted':r.status===413?'quota_exceeded':r.status===401?'unauthenticated':'unavailable';
+      var e=new Error(code);e.code=code;e.status=r.status;e.body=j;throw e;
+    }
+    return j;
+  });
 }
 function apiExpired(){
   if(!st.user)return;
   stopDb();sclear();st.user=null;st.role=null;st.uid=null;
   setH('#login');route();toast('انتهت الجلسة. سجّل الدخول مرة أخرى');
 }
+var pollers=[];
 function makeRestDb(){
   function snapOf(arr){return {docs:arr.map(function(o){var d=o.data;return {id:o.id,data:function(){return d}}}),size:arr.length,empty:!arr.length}}
   function docSnap(id,j){var ex=!!(j&&j.exists);return {id:id,exists:ex,data:function(){return ex?j.data:undefined}}}
   function poll(path,next,err,ms){
-    var alive=true,rev=0,timer=null;
+    var alive=true,rev=0,timer=null,busy=false;
     function tick(){
-      if(!alive)return;
-      apiFetch('GET',path+(path.indexOf('?')>-1?'&':'?')+'rev='+rev).then(function(j){if(alive&&j&&!j.unchanged){rev=j.rev;next(j)}}).catch(function(e){if(alive&&err)err({code:(e&&e.code)||'unavailable'})}).then(function(){if(alive)timer=setTimeout(tick,ms)});
+      if(!alive||busy)return;busy=true;clearTimeout(timer);
+      apiFetch('GET',path+(path.indexOf('?')>-1?'&':'?')+'rev='+rev).then(function(j){if(alive&&j&&!j.unchanged){rev=j.rev;next(j)}}).catch(function(e){if(alive&&err)err({code:(e&&e.code)||'unavailable'})}).then(function(){busy=false;if(alive)timer=setTimeout(tick,ms)});
     }
-    tick();
-    return function(){alive=false;clearTimeout(timer)};
+    pollers.push(tick);tick();
+    return function(){alive=false;clearTimeout(timer);pollers=pollers.filter(function(f){return f!==tick})};
   }
   function Q(name,o){
     o=o||{};
